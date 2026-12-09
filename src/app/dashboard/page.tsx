@@ -1,0 +1,9 @@
+import Link from "next/link";
+import {requireRole} from "@/lib/session";
+import {getCollection} from "@/lib/db";
+import {ClipboardList} from "lucide-react";
+export default async function CustomerDashboard(){
+ const user=await requireRole("customer");let applications:any[]=[];
+ try{applications=await(await getCollection("applications")).find({customerId:user.id}).sort({createdAt:-1}).limit(20).toArray();}catch{}
+ return <main className="container py-5" style={{minHeight:"80vh"}}><div className="d-flex justify-content-between align-items-center mb-4"><div><div className="eyebrow mb-2">Your account</div><h1 className="h2 fw-bold" style={{color:"var(--navy)"}}>Hello, {user.name}.</h1><p className="muted">Track your NewTurn selling requests here.</p></div><Link href="/" className="btn btn-amber">Sell a phone</Link></div><div className="surface-card"><h2 className="h5 fw-bold mb-3">Your applications</h2>{applications.length?<div className="table-responsive"><table className="table"><thead><tr><th>Reference</th><th>Phone</th><th>Status</th><th>Submitted</th></tr></thead><tbody>{applications.map(app=><tr key={String(app._id)}><td>{app.reference??String(app._id)}</td><td>{app.modelName??"Phone valuation"}</td><td><span className="status-pill">{app.status??"New"}</span></td><td>{app.createdAt?new Date(app.createdAt).toLocaleDateString("en-IN"):"—"}</td></tr>)}</tbody></table></div>:<div className="text-center py-5"><div className="icon-tile mx-auto mb-3"><ClipboardList/></div><h3 className="h5 fw-bold">No applications yet</h3><p className="muted">Your phone valuation requests will appear here.</p><Link href="/" className="btn btn-amber">Explore NewTurn</Link></div>}</div></main>;
+}
