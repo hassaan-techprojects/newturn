@@ -1,0 +1,2 @@
+import {requireRole} from "@/lib/session";
+export default async function SettingsPage(){await requireRole("admin");return <main className="admin-content"><div className="eyebrow mb-2">Workspace</div><h1 className="h2 fw-bold mb-3" style={{color:"var(--navy)"}}>Settings</h1><div className="table-panel"><h2 className="h5 fw-bold">System configuration</h2><p className="muted mb-0">Hosting environment settings remain under your control. This page does not read or modify them.</p></div></main>;}
